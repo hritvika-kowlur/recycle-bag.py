@@ -14,6 +14,7 @@ CENTRE = (CENTRE_X,CENTRE_Y)
 GAME_OVER = False
 GAME_COLMPLETE = False
 CURRENT_LEVEL = 1
+ANIMATIONS = []
 items=[]
 FONT_option = (255,255,255)
 
@@ -29,11 +30,24 @@ def draw():
     else:
         for item in items:
             item.draw()  
+
+def update():
+    global items 
+    if len(items) == 0:
+        items = make_items(CURRENT_LEVEL)  
+
               
-#def make_items(number_of_extra_items):
+def make_items(number_of_extra_items):
+    items_to_create = get_option_to_create (number_of_extra_items)
+    new_items = create_items(items_to_create)
+    layout_items(new_items)
+    animate_items(new_items)
+    return new_items
+
 
 def get_option_to_create(number_of_extra_items):
     items_to_create = ["paper"]
+    
 
     for i in range(0, number_of_extra_items):
         random_option = random.choice(ITEMS)
@@ -42,20 +56,51 @@ def get_option_to_create(number_of_extra_items):
 
 
 
-#def create_items(items_to_create):
+def create_items(items_to_create):
+    new_items = []
+    for option in items_to_create:
+        item = Actor(option + "img")
+        new_items.append (item)
+    return new_items
 
-#def layout_items(items_to_layout):
+def layout_items(items_to_layout):
+    number_of_gaps = len(items_to_layout)+1
+    gap_size = WIDTH / number_of_gaps
+    random.shuffle(items_to_layout)
+    for index, item in enumerate(items_to_layout):
+        new_x_pos = (index+1)* gap_size
+        item.x = new_x_pos
 
-#def animate_items(items_to_animate):
 
-#def handle_game_over():
+def animate_items(items_to_animate):
+    global ANIMATIONS
+    for item in items_to_animate:
+        duration = START_SPEED - CURRENT_LEVEL
+        item.anchor = ("center","bottom")
+        animation = animate(item, duration=duration,
+                            on_finished = handle_game_over, y = HEIGHT)
+        ANIMATIONS.append()
+    
 
-#def handle_game_complete():
+def handle_game_over():
+    global GAME_OVER
+    GAME_OVER = True
 
-#def stop_animations(animations_to_stop):
+def handle_game_complete():
+    global GAME_COLMPLETE, CURRENT_LEVEL, ITEMS, ANIMATIONS
+    stop_animations(ANIMATIONS)
+    if CURRENT_LEVEL == FINAL_LEVEL:
+        GAME_COLMPLETE = True
+    else:
+        CURRENT_LEVEL += 1
+        items = []
+        ANIMATIONS = [] 
 
-def update():
-    paper.y += 2
+def stop_animation(animations_to_stop):
+    for animation in animations_to_stop:
+        if animation.running:
+            animation.stop()
+
 
 def display_message(head_text, sub_heading_text):
     screen.draw.text(head_text, fontsize= 60, center=CENTRE, color = "white")
