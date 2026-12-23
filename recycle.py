@@ -79,7 +79,7 @@ def animate_items(items_to_animate):
         item.anchor = ("center","bottom")
         animation = animate(item, duration=duration,
                             on_finished = handle_game_over, y = HEIGHT)
-        ANIMATIONS.append()
+        ANIMATIONS.append(animation)
     
 
 def handle_game_over():
@@ -88,7 +88,7 @@ def handle_game_over():
 
 def handle_game_complete():
     global GAME_COLMPLETE, CURRENT_LEVEL, ITEMS, ANIMATIONS
-    stop_animations(ANIMATIONS)
+    stop_animation(ANIMATIONS)
     if CURRENT_LEVEL == FINAL_LEVEL:
         GAME_COLMPLETE = True
     else:
@@ -101,15 +101,19 @@ def stop_animation(animations_to_stop):
         if animation.running:
             animation.stop()
 
+def on_mouse_down(pos):
+    global items, CURRENT_LEVEL
+    for item in items:
+        if item.collidepoint(pos):
+            if "paper" in item.image:
+                handle_game_complete()
+            else:
+                handle_game_over()    
+
 
 def display_message(head_text, sub_heading_text):
     screen.draw.text(head_text, fontsize= 60, center=CENTRE, color = "white")
     screen.draw.text(sub_heading_text, fontsize = 30, center = (CENTRE_X, CENTRE_Y + 30), color= "white")
-    
-def on_mouse_down(pos):
-    if paper.collidepoint(pos):
-        print("You clicked paper")
 
 
-        
 pgzrun.go()
