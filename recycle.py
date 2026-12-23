@@ -87,7 +87,7 @@ def handle_game_over():
     GAME_OVER = True
 
 def handle_game_complete():
-    global GAME_COLMPLETE, CURRENT_LEVEL, ITEMS, ANIMATIONS
+    global GAME_COLMPLETE, CURRENT_LEVEL, items, ANIMATIONS
     stop_animation(ANIMATIONS)
     if CURRENT_LEVEL == FINAL_LEVEL:
         GAME_COLMPLETE = True
